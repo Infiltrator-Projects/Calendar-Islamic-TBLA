@@ -4,6 +4,7 @@ Tabular Hijri calendars substitute a repeatable lunar pattern for an observation
 
 The InfiltratorOS calendar resource `islamic-tbla` implements the rules in the [Islamic Tabular Calendar Astronomical Epoch manual](docs/GUIDE.pdf). The PDF includes the historical convention, calculations, numerical limits, worked examples, vocabulary, public interface, reconstruction procedure, tests and sources.
 
+- [History, cultural use, regional variants and annotated sources](docs/HISTORY.md) · also in the [manual](docs/GUIDE.pdf#page=14) from page 14
 - [Source history](SOURCE.md)
 
 ## Build and verify
