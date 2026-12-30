@@ -1,3 +1,5 @@
+> Historical notes for the previous implementation at `f37e3d27e62a`. See the [current build and test](../README.md#build-and-test).
+
 # Islamic Tabular Calendar Astronomical Epoch — copy validation
 
 ## Completed checks
