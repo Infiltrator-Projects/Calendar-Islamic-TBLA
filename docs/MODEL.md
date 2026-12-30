@@ -1,46 +1,7 @@
-# Islamic Tabular Calendar Astronomical Epoch — computational and historical model
+# Islamic Tabular Calendar Astronomical Epoch · model
 
-| Field | Value |
-| --- | --- |
-| Stable provider ID | `islamic-tbla` |
-| Resource kind | `calendar` |
-| Canonical compiled name | `Islamic Tabular Calendar Astronomical Epoch.so` |
-| Intended installation | `/System/Resources/Calendars/Islamic Tabular Calendar Astronomical Epoch.so` |
+[Complete reference](reference/README.md) · [Rebuild and test](reference/REBUILD.md) · [Coverage register](reference/COVERAGE.md)
 
-## Maintained model
+Tabular Hijri calendars substitute a repeatable lunar pattern for an observation of the crescent. Epoch and intercalation scheme are separate choices. This variant uses the astronomical epoch convention, Thursday 15 July 622 Julian. Its companion resource differs by exactly one epoch day.
 
-Tabular Islamic arithmetic using the astronomical Thursday epoch.
-
-## Historical scope / fidelity limitation
-
-**Implemented interpretation:** Islamic tabular astronomical-epoch convention.
-
-**Fidelity boundary:** Distinct from the Islamic civil epoch and local observed crescents.
-
-This is an account of the implemented model, not a claim that a particular mathematical projection was observed or officially used in every historical period. Where the source model uses approximations, retrospective continuation or external ICU/CLDR authorities, that distinction must remain explicit.
-
-## Observable behaviour
-
-The provider owns fields, localized formatting, period starts and navigation. Field extraction determines the supported date domain; every other operation must reject the same invalid input. Switching calendar presentation cannot rewrite canonical instants or event ordering.
-
-## Unsupported inputs and reproducibility
-
-Missing providers are unavailable; consumers must not substitute a different provider with a similar name. Malformed or out-of-range inputs must return an explicit failure without modifying outputs. Module metadata must convey its true ID and kind, independent of filename ordering.
-
-## Provenance
-
-The model and boundary above are documented from the current resource build map, Calendar model matrix and Common historical-fidelity audit. Independent qualification and unresolved limitations are now recorded in [the forensic audit](FORENSIC-AUDIT.md).
-
-- [Libraries/Common temporal sources](https://github.com/Infiltrator-Projects/Libraries/tree/main/resources/temporal)
-- [Current canonical build catalogue](https://github.com/Infiltrator-Projects/Libraries/blob/main/resources/temporal/Makefile)
-- [Calendar chronology and clock models](https://github.com/Infiltrator-Projects/Calendar/blob/main/docs/MODELS.md)
-- [Historical fidelity audit](https://github.com/Infiltrator-Projects/Libraries/blob/main/docs/TEMPORAL_HISTORICAL_FIDELITY.md)
-- [Temporal discovery and executable provider ABI](https://github.com/Infiltrator-Projects/Libraries/blob/main/docs/TEMPORAL_PROVIDERS.md)
-
-## Source copy status
-
-The model-specific implementation and required helpers are now copied into this repository. Its behaviour was compared with the original Common 1.19.78 provider; this adds copy-regression evidence, not a new independent historical audit. See [source provenance](../SOURCE.md) and [validation results](../VALIDATION-RESULTS.json). The original Common implementation remains in place.
-
-## Display and dependencies
-
-The module uses its own calculated fields for all five display formats. It uses GLib and the system C library, with no ICU build or runtime requirement. Month and era data are part of the provider. English is the fallback for calendar-specific names without a matching translation.
+Set E=1948439. For year Y use A(Y)=E+354(Y−1)+floor((11Y+3)/30). The extra day belongs to years 2, 5, 7, 10, 13, 16, 18, 21, 24, 26 and 29 within each 30. Odd months have 30 days, even months 29. The last month takes the leap day. Add floor((59(M−1)+1)/2) for month start then D−1. For decoding, remove complete 10631-day cycles using floor division before scanning the remaining years.
