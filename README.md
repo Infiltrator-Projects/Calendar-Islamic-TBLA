@@ -2,11 +2,8 @@
 
 Tabular Hijri calendars substitute a repeatable lunar pattern for an observation of the crescent. Epoch and intercalation scheme are separate choices. This variant uses the astronomical epoch convention, Thursday 15 July 622 Julian. Its companion resource differs by exactly one epoch day.
 
-The InfiltratorOS calendar resource `islamic-tbla` implements the [Islamic Tabular Calendar Astronomical Epoch reference](docs/reference/README.md). The reference covers the selected historical convention, calculations, numerical limits, worked examples, vocabulary, public interface and sources.
+The InfiltratorOS calendar resource `islamic-tbla` implements the rules in the [Islamic Tabular Calendar Astronomical Epoch manual](docs/GUIDE.pdf). The PDF includes the historical convention, calculations, numerical limits, worked examples, vocabulary, public interface, reconstruction procedure, tests and sources.
 
-- [Offline reconstruction and independent testing](docs/reference/REBUILD.md)
-- [Feature and evidence register](docs/reference/COVERAGE.md)
-- [Illustrated reading guide](docs/GUIDE.pdf)
 - [Source history](SOURCE.md)
 
 ## Build and verify
